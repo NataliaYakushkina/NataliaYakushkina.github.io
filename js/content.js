@@ -119,7 +119,7 @@ window.CONTENT = {
       poster: "assets/img/ar-smart-manual.jpg",
       preview: "assets/video/ar-smart-manual-preview.mp4",
       video: "assets/video/ar-smart-manual.mp4",
-      youtube: "",   // TODO: demo video of the working app
+      youtube: "https://youtu.be/1lxp78vNOFA",
       imagesTitle: "CAD model",
       // Shown above the pictures: [YouTube link, preview image]
       imagesVideo: ["https://youtu.be/2O8E7VR29EY", "assets/img/ar-smart-manual/render-front.png"],
