@@ -87,6 +87,12 @@
       h("span", { class: "yt-play" }, [icon("play")])
     ]);
     btn.addEventListener("click", function () {
+      // Opened as a local file: YouTube rejects embeds without a referrer (error 153),
+      // so open the video on YouTube instead. The live site keeps the inline player.
+      if (location.protocol === "file:") {
+        window.open("https://www.youtube.com/watch?v=" + encodeURIComponent(youtubeId(url)), "_blank", "noopener");
+        return;
+      }
       btn.replaceWith(h("iframe", {
         src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(youtubeId(url)) + "?autoplay=1",
         title: title, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen",
