@@ -46,7 +46,7 @@
     ]);
 
     if (opts.full && p.youtube) {
-      box.appendChild(youtubeFacade(p));
+      box.appendChild(youtubeFacade(p.youtube, p.poster, p.title));
       box.classList.add("ready");
       return box;
     }
@@ -81,15 +81,15 @@
   }
 
   /* YouTube is only contacted after the visitor clicks. */
-  function youtubeFacade(p) {
-    var btn = h("button", { class: "yt-facade", type: "button", "aria-label": "Play video" }, [
-      p.poster ? h("img", { src: p.poster, alt: "" }) : null,
+  function youtubeFacade(url, poster, title) {
+    var btn = h("button", { class: "yt-facade", type: "button", "aria-label": "Play video: " + title }, [
+      poster ? h("img", { src: poster, alt: "" }) : null,
       h("span", { class: "yt-play" }, [icon("play")])
     ]);
     btn.addEventListener("click", function () {
       btn.replaceWith(h("iframe", {
-        src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(youtubeId(p.youtube)) + "?autoplay=1",
-        title: p.title, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen",
+        src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(youtubeId(url)) + "?autoplay=1",
+        title: title, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen",
         referrerpolicy: "strict-origin-when-cross-origin", // YouTube needs this, otherwise error 153
         allowfullscreen: true
       }));
@@ -248,8 +248,19 @@
         return h("div", { class: "challenge" }, [h("h3", { text: c[0] }), h("p", { text: c[1] })]);
       }))
     ]));
+    // Extra videos: [title, YouTube link]; entries without a link are skipped
+    var videos = (p.videos || []).filter(function (v) { return v[1]; });
+    videos.forEach(function (v) {
+      var box = h("div", { class: "media ready" }, [youtubeFacade(v[1], v[2] || p.poster, v[0])]);
+      sections.push(h("section", null, [h("h2", { text: v[0] }), box]));
+    });
+    // Optional video at the top of the pictures section: [YouTube link, preview image]
+    var iv = p.imagesVideo && p.imagesVideo[0] ? p.imagesVideo : null;
     if (p.images && p.images.length) sections.push(h("section", null, [
-      h("h2", { text: "Screenshots" }),
+      h("h2", { text: p.imagesTitle || "Screenshots" }),
+      iv ? h("div", { class: "media ready shots-video" }, [
+        youtubeFacade(iv[0], iv[1] || p.images[0], (p.imagesTitle || p.title) + " video")
+      ]) : null,
       h("div", { class: "shots" }, p.images.map(function (src) {
         return h("a", { class: "thumb", href: src, target: "_blank" }, [h("img", { src: src, alt: "", loading: "lazy" })]);
       }))

@@ -176,6 +176,7 @@ header.major h2 { font-size: 2em; line-height: 1.4; margin-bottom: .75em; }
 .challenge h3 { margin: 0 0 .35em; }
 .challenge p { margin: 0; }
 
+.shots-video { margin-bottom: 1em; }
 .shots { display: grid; gap: 1em; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 .shots .thumb { margin: 0; }
 .shots img { aspect-ratio: 16/10; object-fit: cover; width: 100%; }

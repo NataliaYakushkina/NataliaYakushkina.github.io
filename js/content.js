@@ -95,6 +95,43 @@ window.CONTENT = {
       links: []
     },
     {
+      slug: "ar-smart-manual",
+      title: "AR Smart Manual",
+      pitch: "An Android AR app that replaces a paper manual: step-by-step 3D instructions appear on the real device, with a voice AI assistant.",
+      tags: ["Unity", "C#", "Vuforia", "Fusion 360", "Python", "OpenAI Realtime"],
+      facts: [
+        ["Context", "Personal project"],
+        ["Role", "Solo — CAD model, AR app, AI assistant"],
+        ["Platform", "Android (mobile AR)"]
+      ],
+      goal:
+        "Paper manuals are hard to follow, especially for small devices. " +
+        "The goal was to take a real product, a digital thermo-hygrometer, from CAD to a working AR experience: " +
+        "the app recognizes the physical device and shows each step of the battery change directly on top of it, " +
+        "while a voice assistant answers questions about the device.",
+      built: [
+        "1:1 CAD model of the device in Fusion 360, split into named parts and imported into Unity",
+        "3D object tracking of the real device with Vuforia Model Targets generated from the CAD model",
+        "Data-driven step engine: procedures (battery change, °C/°F switch) are defined in JSON files",
+        "AR overlay with occlusion: only the relevant part is highlighted and animated on the real device",
+        "Voice AI assistant (OpenAI Realtime, tool calling) that answers only from the manual, highlights parts and controls the steps, with subtitles"
+      ],
+      poster: "assets/img/ar-smart-manual.jpg",
+      preview: "assets/video/ar-smart-manual-preview.mp4",
+      video: "assets/video/ar-smart-manual.mp4",
+      youtube: "",   // TODO: demo video of the working app
+      imagesTitle: "CAD model",
+      // Shown above the pictures: [YouTube link, preview image]
+      imagesVideo: ["https://youtu.be/2O8E7VR29EY", "assets/img/ar-smart-manual/render-front.png"],
+      images: [
+        "assets/img/ar-smart-manual/render-front.png",
+        "assets/img/ar-smart-manual/technical-drawing.png"
+      ],
+      links: [
+        // ["GitHub", "https://github.com/NataliaYakushkina/Smart_manual"]   // repo is private for now
+      ]
+    },
+    {
       slug: "ar-glasses-tryon",
       title: "Virtual Try-On Glasses",
       pitch: "A mobile AR app to try on glasses using face tracking.",
